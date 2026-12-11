@@ -20,7 +20,7 @@ public class BasePage {
     }
 
     protected void click (By locator) {
-        wait.until(ExpectedConditions.elementToBeClickable(locator));
+        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
     protected void type(By locator, String text ) {

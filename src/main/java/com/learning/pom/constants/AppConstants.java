@@ -25,5 +25,5 @@ public final class AppConstants {                       // 🔒 final → no cla
     public static final String EDGE_DRIVER_PATH   = "C:\\webdrivers\\msedgedriver.exe";
 
     // ⏱️ Waits (seconds)
-    public static final int EXPLICIT_WAIT = 10;
+    public static final int EXPLICIT_WAIT = 20;
 }
