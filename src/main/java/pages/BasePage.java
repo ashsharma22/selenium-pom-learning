@@ -1,0 +1,50 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.ElementClickInterceptedException;
+
+import java.time.Duration;
+
+/** Parent of all pages: common waits and actions. Only locators shared by all pages. */
+public abstract class BasePage {
+
+    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+    private static final By SPINNER = By.cssSelector(".ngx-spinner-overlay");
+
+    protected final WebDriver driver;
+    protected final WebDriverWait wait;
+
+    protected BasePage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, TIMEOUT);
+    }
+
+    protected WebElement waitForVisible(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    protected void type(By locator, String text) {
+        WebElement field = waitForVisible(locator);      // ★ KEY LOGIC – wait, then act
+        field.clear();
+        field.sendKeys(text);
+    }
+
+    protected void click(By locator) {
+        waitForSpinnerToGo();
+        wait.until(ExpectedConditions.elementToBeClickable(locator));
+        new WebDriverWait(driver, TIMEOUT)
+                .ignoring(ElementClickInterceptedException.class)   // ★ KEY LOGIC – covered? try again
+                .until(browser -> {
+                    browser.findElement(locator).click();
+                    return true;
+                });
+    }
+
+    protected void waitForSpinnerToGo() {
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(SPINNER));
+    }
+}

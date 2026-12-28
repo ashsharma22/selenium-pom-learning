@@ -47,7 +47,7 @@ public class OrderTest {
      * gives ElementClickInterceptedException.</p>
      */
     @Test
-    public void standaloneTest() {
+    public void orderTest() {
         String productName = "ZARA COAT 3";
         String password = System.getenv("APP_PASSWORD");
         Assert.assertNotNull(password, "Set the environment variable APP_PASSWORD");
