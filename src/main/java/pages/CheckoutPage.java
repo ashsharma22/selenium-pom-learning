@@ -22,10 +22,10 @@ public class CheckoutPage extends BasePage {
         click(countryOption(country));
     }
 
-    public void placeOrder() {
+    public ConfirmationPage placeOrder() {
         click(placeOrderButton);
+        return new ConfirmationPage(driver);
     }
-
     // ★ KEY LOGIC – locator built from the country name
     private By countryOption(String country) {
         return By.xpath("//*[contains(@class,'ta-item')]"
