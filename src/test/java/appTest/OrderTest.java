@@ -4,16 +4,16 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.CartPage;
+import pages.CheckoutPage;
 import pages.LoginPage;
 import pages.ProductsPage;
-import pages.CartPage;
 
 import java.time.Duration;
 import java.util.List;
@@ -60,23 +60,13 @@ public class OrderTest {
         productsPage.addToCart(productName);
         CartPage cartPage = productsPage.goToCart();
         List<String> cartProducts = cartPage.getProductNames();
-        Assert.assertTrue(cartProducts.contains(productName),
-                productName + " is not in the cart. Found: " + cartProducts);
+        Assert.assertTrue(cartProducts.contains(productName), productName + " is not in the cart. Found: " + cartProducts);
 
-        cartPage.checkout();
+        CheckoutPage checkoutPage = cartPage.checkout();
+        checkoutPage.selectCountry("India");
+        checkoutPage.placeOrder();
 
-        //Payment page
-        waitForVisible(By.xpath("//*[contains(@placeholder,'Select Country')]"), 10);
-        Actions act = new Actions(d); //Using this just for practice, without Action approach also, this code with work.
-        WebElement country = d.findElement(By.xpath("//*[contains(@placeholder,'Select Country')]"));
-        act.sendKeys(country, "ind").build().perform();
-        waitForVisible(By.cssSelector(".ta-results"), 10);
-
-        //Select the country
-        d.findElement(By.cssSelector(".ta-item:nth-child(3)")).click();
-        //Click on Place Order
-        d.findElement(By.cssSelector(".action__submit.ng-star-inserted")).click();
-
+//Get confirmation message   ← everything from here stays the same
         //Get confirmation message on the next page in String
         waitForVisible(By.cssSelector(".hero-primary"), 10);
         String actualMsg = d.findElement(By.cssSelector(".hero-primary")).getText();
@@ -106,9 +96,7 @@ public class OrderTest {
      * @throws org.openqa.selenium.TimeoutException if it is not visible within the given time
      */
     private WebElement waitForVisible(By locator, int seconds) {
-        return new WebDriverWait(d, Duration.ofSeconds(seconds))
-                .withMessage("Element not visible after " + seconds + "s → " + locator)
-                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+        return new WebDriverWait(d, Duration.ofSeconds(seconds)).withMessage("Element not visible after " + seconds + "s → " + locator).until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 }
 

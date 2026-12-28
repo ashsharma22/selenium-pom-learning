@@ -25,7 +25,8 @@ public class CartPage extends BasePage {
                 .toList();
     }
 
-    public void checkout() {
+    public CheckoutPage checkout() {
         click(checkoutButton);
+        return new CheckoutPage(driver);
     }
 }
