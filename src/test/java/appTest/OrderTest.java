@@ -1,5 +1,6 @@
 package appTest;
 
+import base.BaseTest;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -15,24 +16,16 @@ import pages.ProductsPage;
 import java.util.List;
 
 /** Places an order from login to confirmation. */
-public class OrderTest {
-
-    WebDriver d;
-
-    @BeforeMethod
-    public void setup() {
-        d = new ChromeDriver();
-        d.manage().window().maximize();
-    }
+public class OrderTest extends BaseTest {
 
     @Test
     public void verifyOrderIsPlaced() {
+
+        // everything below stays the same
         String productName = "ZARA COAT 3";
         String password = System.getenv("APP_PASSWORD");
         Assert.assertNotNull(password, "Set the environment variable APP_PASSWORD");
 
-        LoginPage loginPage = new LoginPage(d);
-        loginPage.open();
         ProductsPage productsPage = loginPage.login("ashsharma22@gmail.com", password);
 
         productsPage.addToCart(productName);
@@ -50,10 +43,4 @@ public class OrderTest {
                 "Wrong message: " + message);
     }
 
-    @AfterMethod(alwaysRun = true)
-    public void teardown() {
-        if (d != null) {
-            d.quit();
-        }
-    }
 }
