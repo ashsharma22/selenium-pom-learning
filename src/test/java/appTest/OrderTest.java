@@ -13,6 +13,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.ProductsPage;
+import pages.CartPage;
 
 import java.time.Duration;
 import java.util.List;
@@ -57,17 +58,12 @@ public class OrderTest {
 
         ProductsPage productsPage = loginPage.login("ashsharma22@gmail.com", password);
         productsPage.addToCart(productName);
-        productsPage.goToCart();
+        CartPage cartPage = productsPage.goToCart();
+        List<String> cartProducts = cartPage.getProductNames();
+        Assert.assertTrue(cartProducts.contains(productName),
+                productName + " is not in the cart. Found: " + cartProducts);
 
-        //Check the product in the cart
-        waitForVisible(By.cssSelector(".cartSection h3"), 10);
-        List<WebElement> cartProducts = d.findElements(By.cssSelector(".cartSection h3"));
-        boolean found = cartProducts.stream()
-                .anyMatch(cartProduct -> cartProduct.getText().contains(productName));
-        Assert.assertTrue(found, productName + " is not in the cart");
-
-        //Click on the checkout button
-        d.findElement(By.xpath("//button[text()='Checkout']")).click();
+        cartPage.checkout();
 
         //Payment page
         waitForVisible(By.xpath("//*[contains(@placeholder,'Select Country')]"), 10);

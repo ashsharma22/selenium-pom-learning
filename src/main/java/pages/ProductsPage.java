@@ -31,8 +31,9 @@ public class ProductsPage extends BasePage {
                 toast, "Added To Cart"));
     }
 
-    public void goToCart() {
+    public CartPage goToCart() {
         click(cartButton);
+        return new CartPage(driver);
     }
 
     private WebElement findCard(String name) {
