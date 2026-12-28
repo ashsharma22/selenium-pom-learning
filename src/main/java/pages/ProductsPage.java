@@ -29,6 +29,7 @@ public class ProductsPage extends BasePage {
         findCard(name).findElement(addToCartButton).click();
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 toast, "Added To Cart"));
+        log.info("Added to cart: {}", name);
     }
 
     public CartPage goToCart() {

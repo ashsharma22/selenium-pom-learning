@@ -18,6 +18,7 @@ public class LoginPage extends BasePage {
     // Actions
     public void open() {
         driver.get("https://rahulshettyacademy.com/client");
+        log.info("Opened login page");
     }
 
     public ProductsPage login(String email, String password) {

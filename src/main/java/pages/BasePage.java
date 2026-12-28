@@ -8,6 +8,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.ElementClickInterceptedException;
 
 import java.time.Duration;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /** Parent of all pages: common waits and actions. Only locators shared by all pages. */
 public abstract class BasePage {
@@ -17,6 +19,8 @@ public abstract class BasePage {
 
     protected final WebDriver driver;
     protected final WebDriverWait wait;
+
+    protected final Logger log = LogManager.getLogger(getClass());   // ★ KEY LOGIC
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;
@@ -31,6 +35,7 @@ public abstract class BasePage {
         WebElement field = waitForVisible(locator);      // ★ KEY LOGIC – wait, then act
         field.clear();
         field.sendKeys(text);
+        log.info("Typed into {}", locator);      // never log the text: it can be a password
     }
 
     protected void click(By locator) {
@@ -42,6 +47,7 @@ public abstract class BasePage {
                     browser.findElement(locator).click();
                     return true;
                 });
+        log.info("Clicked {}", locator);
     }
 
     protected void waitForSpinnerToGo() {
