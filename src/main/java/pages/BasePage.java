@@ -10,11 +10,13 @@ import org.openqa.selenium.ElementClickInterceptedException;
 import java.time.Duration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import utils.ConfigReader;
 
 /** Parent of all pages: common waits and actions. Only locators shared by all pages. */
 public abstract class BasePage {
 
-    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration TIMEOUT =
+            Duration.ofSeconds(ConfigReader.getInt("timeout"));
     private static final By SPINNER = By.cssSelector(".ngx-spinner-overlay");
 
     protected final WebDriver driver;

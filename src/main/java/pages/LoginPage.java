@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.ConfigReader;
 
 /** Login page: locators and actions only, no assertions. */
 public class LoginPage extends BasePage {
@@ -17,7 +18,7 @@ public class LoginPage extends BasePage {
 
     // Actions
     public void open() {
-        driver.get("https://rahulshettyacademy.com/client");
+        driver.get(ConfigReader.get("url"));
         log.info("Opened login page");
     }
 
