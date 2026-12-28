@@ -1,7 +1,6 @@
 package appTest;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -13,6 +12,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.LoginPage;
+import pages.ProductsPage;
 
 import java.time.Duration;
 import java.util.List;
@@ -52,34 +52,12 @@ public class OrderTest {
         String password = System.getenv("APP_PASSWORD");
         Assert.assertNotNull(password, "Set the environment variable APP_PASSWORD");
 
-        LoginPage loginPage=new LoginPage(d);
+        LoginPage loginPage = new LoginPage(d);
         loginPage.open();
-        loginPage.login("ashsharma22@gmail.com", password);
 
-        //Get all the product names
-        waitForVisible(By.cssSelector(".mb-3"), 10);
-
-        List<WebElement> products = d.findElements(By.cssSelector(".mb-3"));
-        WebElement prod = products.stream()
-                .filter(product -> product.findElement(By.cssSelector("b")).getText()
-                        .contains(productName))
-                .findFirst()
-                .orElseThrow(() -> new AssertionError("Product not found: " + productName));
-
-        waitForSpinnerToGo(10);
-        prod.findElement(By.cssSelector("button:last-of-type")).click();
-
-        new WebDriverWait(d, Duration.ofSeconds(10))
-                .withMessage("Add to cart toast not shown")
-                .until(ExpectedConditions.textToBePresentInElementLocated(
-                        By.cssSelector("#toast-container"), "Added To Cart"));   // ★ KEY LOGIC – right toast, not any toast
-        waitForSpinnerToGo(10);
-        new WebDriverWait(d, Duration.ofSeconds(10))
-                .ignoring(ElementClickInterceptedException.class)                // ★ KEY LOGIC – retry if covered
-                .until(driver -> {
-                    driver.findElement(By.cssSelector("[routerLink*='cart']")).click();
-                    return true;
-                });
+        ProductsPage productsPage = loginPage.login("ashsharma22@gmail.com", password);
+        productsPage.addToCart(productName);
+        productsPage.goToCart();
 
         //Check the product in the cart
         waitForVisible(By.cssSelector(".cartSection h3"), 10);
@@ -93,10 +71,10 @@ public class OrderTest {
 
         //Payment page
         waitForVisible(By.xpath("//*[contains(@placeholder,'Select Country')]"), 10);
-        Actions act=new Actions(d); //Using this just for practice, without Action approach also, this code with work.
-        WebElement country= d.findElement(By.xpath("//*[contains(@placeholder,'Select Country')]"));
+        Actions act = new Actions(d); //Using this just for practice, without Action approach also, this code with work.
+        WebElement country = d.findElement(By.xpath("//*[contains(@placeholder,'Select Country')]"));
         act.sendKeys(country, "ind").build().perform();
-        waitForVisible(By.cssSelector(".ta-results"),10);
+        waitForVisible(By.cssSelector(".ta-results"), 10);
 
         //Select the country
         d.findElement(By.cssSelector(".ta-item:nth-child(3)")).click();
@@ -104,9 +82,9 @@ public class OrderTest {
         d.findElement(By.cssSelector(".action__submit.ng-star-inserted")).click();
 
         //Get confirmation message on the next page in String
-        waitForVisible(By.cssSelector(".hero-primary"),10);
-        String actualMsg= d.findElement(By.cssSelector(".hero-primary")).getText();
-        String expectedMsg="Thankyou for the order.";
+        waitForVisible(By.cssSelector(".hero-primary"), 10);
+        String actualMsg = d.findElement(By.cssSelector(".hero-primary")).getText();
+        String expectedMsg = "Thankyou for the order.";
         Assert.assertTrue(actualMsg.equalsIgnoreCase(expectedMsg), "Welcome message is incorrect");
     }
 
@@ -118,23 +96,9 @@ public class OrderTest {
      */
     @AfterMethod(alwaysRun = true)
     public void teardown() {
-        if(d !=null) {
+        if (d != null) {
             d.quit();
         }
-    }
-
-    /**
-     * Waits until the loading spinner is hidden or removed from the page.
-     * Returns at once if there is no spinner.
-     *
-     * @param seconds maximum time to wait, in seconds
-     * @throws org.openqa.selenium.TimeoutException if the spinner is still visible after the given time
-     */
-    private void waitForSpinnerToGo(int seconds) {
-        new WebDriverWait(d, Duration.ofSeconds(seconds))
-                .withMessage("Spinner still visible after " + seconds + "s")
-                .until(ExpectedConditions.invisibilityOfElementLocated(
-                        By.cssSelector(".ngx-spinner-overlay")));
     }
 
     /**
@@ -149,21 +113,6 @@ public class OrderTest {
         return new WebDriverWait(d, Duration.ofSeconds(seconds))
                 .withMessage("Element not visible after " + seconds + "s → " + locator)
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
-    }
-
-    /**
-     * Waits until the element is visible and enabled.
-     * It does not check if another element is covering it.
-     *
-     * @param locator locator of the element
-     * @param seconds maximum time to wait, in seconds
-     * @return the clickable element
-     * @throws org.openqa.selenium.TimeoutException if it is not clickable within the given time
-     */
-    private WebElement waitForClickable(By locator, int seconds) {
-        return new WebDriverWait(d, Duration.ofSeconds(seconds))
-                .withMessage("Element not clickable after "+seconds+"s -> "+locator)
-                .until(ExpectedConditions.elementToBeClickable(locator));
     }
 }
 

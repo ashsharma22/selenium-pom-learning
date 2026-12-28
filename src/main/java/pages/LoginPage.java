@@ -20,9 +20,10 @@ public class LoginPage extends BasePage {
         driver.get("https://rahulshettyacademy.com/client");
     }
 
-    public void login(String email, String password) {
+    public ProductsPage login(String email, String password) {
         type(emailInput, email);
         type(passwordInput, password);
         click(loginButton);
+        return new ProductsPage(driver);      // ★ KEY LOGIC – login takes us to products
     }
 }
