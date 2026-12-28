@@ -28,6 +28,7 @@ public abstract class BasePage {
     }
 
     protected WebElement waitForVisible(By locator) {
+        log.debug("Waiting for {}", locator);
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
