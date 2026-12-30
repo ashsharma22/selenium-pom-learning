@@ -29,7 +29,7 @@ public class OrderTest extends BaseTest {
         ProductsPage productsPage = loginPage.login("ashsharma22@gmail.com", password);
 
         productsPage.addToCart(productName);
-        CartPage cartPage = productsPage.goToCart();
+        CartPage cartPage = productsPage.header().goToCart();
         List<String> cartProducts = cartPage.getProductNames();
         Assert.assertTrue(cartProducts.contains(productName),
                 productName + " is not in the cart. Found: " + cartProducts);

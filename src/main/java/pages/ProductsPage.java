@@ -12,7 +12,6 @@ public class ProductsPage extends BasePage {
     // Whole page
     private final By productCards = By.cssSelector(".mb-3");
     private final By toast = By.id("toast-container");
-    private final By cartButton = By.cssSelector("[routerlink*='cart']");
 
     // Inside one product card
     private final By productName = By.cssSelector("b");
@@ -30,11 +29,6 @@ public class ProductsPage extends BasePage {
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 toast, "Added To Cart"));
         log.info("Added to cart: {}", name);
-    }
-
-    public CartPage goToCart() {
-        click(cartButton);
-        return new CartPage(driver);
     }
 
     private WebElement findCard(String name) {

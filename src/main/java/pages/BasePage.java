@@ -56,4 +56,8 @@ public abstract class BasePage {
     protected void waitForSpinnerToGo() {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(SPINNER));
     }
+
+    public HeaderComponent header() {
+        return new HeaderComponent(driver);      // ★ KEY LOGIC – created only when asked
+    }
 }
