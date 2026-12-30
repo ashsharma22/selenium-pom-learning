@@ -16,4 +16,12 @@ public class HeaderComponent extends BasePage {
         click(cartButton);
         return new CartPage(driver);
     }
+
+    private final By signOutButton =
+            By.xpath("//button[contains(normalize-space(),'Sign Out')]");
+
+    public LoginPage signOut() {
+        click(signOutButton);
+        return new LoginPage(driver);
+    }
 }

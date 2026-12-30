@@ -21,12 +21,8 @@ public class OrderTest extends BaseTest {
     @Test
     public void verifyOrderIsPlaced() {
 
-        // everything below stays the same
         String productName = "ZARA COAT 3";
-        String password = System.getenv("APP_PASSWORD");
-        Assert.assertNotNull(password, "Set the environment variable APP_PASSWORD");
-
-        ProductsPage productsPage = loginPage.login("ashsharma22@gmail.com", password);
+        ProductsPage productsPage = loginAsDefaultUser();
 
         productsPage.addToCart(productName);
         CartPage cartPage = productsPage.header().goToCart();

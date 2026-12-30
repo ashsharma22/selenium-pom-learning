@@ -1,11 +1,8 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.ElementClickInterceptedException;
 
 import java.time.Duration;
 import org.apache.logging.log4j.LogManager;
@@ -59,5 +56,14 @@ public abstract class BasePage {
 
     public HeaderComponent header() {
         return new HeaderComponent(driver);      // ★ KEY LOGIC – created only when asked
+    }
+
+    protected boolean isVisible(By locator) {
+        try {
+            waitForVisible(locator);
+            return true;
+        } catch (TimeoutException e) {
+            return false;                  // ★ KEY LOGIC – the test decides what this means
+        }
     }
 }

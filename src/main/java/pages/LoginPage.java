@@ -28,4 +28,8 @@ public class LoginPage extends BasePage {
         click(loginButton);
         return new ProductsPage(driver);      // ★ KEY LOGIC – login takes us to products
     }
+
+    public boolean isOpen() {
+        return isVisible(loginButton);
+    }
 }

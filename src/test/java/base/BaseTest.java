@@ -7,6 +7,8 @@ import org.testng.annotations.BeforeMethod;
 import pages.LoginPage;
 import utils.ConfigReader;
 import utils.DriverFactory;
+import org.testng.Assert;
+import pages.ProductsPage;
 
 /** Parent of all tests: opens the app before each test, closes the browser after. */
 public abstract class BaseTest {
@@ -27,5 +29,11 @@ public abstract class BaseTest {
         if (driver != null) {
             driver.quit();
         }
+    }
+
+    protected ProductsPage loginAsDefaultUser() {
+        String password = System.getenv("APP_PASSWORD");
+        Assert.assertNotNull(password, "Set the environment variable APP_PASSWORD");
+        return loginPage.login(ConfigReader.get("email"), password);
     }
 }
