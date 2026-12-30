@@ -30,13 +30,12 @@ public class OrderTest extends BaseTest {
         checkoutPage.selectCountry("India");
         ConfirmationPage confirmationPage = checkoutPage.placeOrder();
 
-        String message = confirmationPage.getMessage();
-        Assert.assertTrue(message.equalsIgnoreCase("Thankyou for the order."),
-                "Wrong message: " + message);
+        List<String> newOrderIds = confirmationPage.getOrderIds();
+        Assert.assertFalse(newOrderIds.isEmpty(), "No order ID on the confirmation page");
 
         OrdersPage ordersPage = confirmationPage.header().goToOrders();
-        List<String> orderedProducts = ordersPage.getProductNames();
-        Assert.assertTrue(orderedProducts.contains(productName),
-                productName + " is not in orders. Found: " + orderedProducts);
+        List<String> savedOrderIds = ordersPage.getOrderIds();
+        Assert.assertTrue(savedOrderIds.containsAll(newOrderIds),
+                "Not in orders: " + newOrderIds + ". Found: " + savedOrderIds);
     }
 }
