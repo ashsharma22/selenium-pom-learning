@@ -7,6 +7,9 @@ import org.openqa.selenium.WebDriver;
 public class HeaderComponent extends BasePage {
 
     private final By cartButton = By.cssSelector("[routerlink*='cart']");
+    private final By signOutButton =
+            By.xpath("//button[contains(normalize-space(),'Sign Out')]");
+    private final By ordersButton = By.cssSelector("[routerlink*='myorders']");
 
     public HeaderComponent(WebDriver driver) {
         super(driver);
@@ -17,11 +20,13 @@ public class HeaderComponent extends BasePage {
         return new CartPage(driver);
     }
 
-    private final By signOutButton =
-            By.xpath("//button[contains(normalize-space(),'Sign Out')]");
-
     public LoginPage signOut() {
         click(signOutButton);
         return new LoginPage(driver);
+    }
+
+    public OrdersPage goToOrders() {
+        click(ordersButton);
+        return new OrdersPage(driver);
     }
 }

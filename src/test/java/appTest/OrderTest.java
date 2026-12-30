@@ -7,11 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import pages.CartPage;
-import pages.CheckoutPage;
-import pages.ConfirmationPage;
-import pages.LoginPage;
-import pages.ProductsPage;
+import pages.*;
 
 import java.util.List;
 
@@ -37,6 +33,10 @@ public class OrderTest extends BaseTest {
         String message = confirmationPage.getMessage();
         Assert.assertTrue(message.equalsIgnoreCase("Thankyou for the order."),
                 "Wrong message: " + message);
-    }
 
+        OrdersPage ordersPage = confirmationPage.header().goToOrders();
+        List<String> orderedProducts = ordersPage.getProductNames();
+        Assert.assertTrue(orderedProducts.contains(productName),
+                productName + " is not in orders. Found: " + orderedProducts);
+    }
 }
